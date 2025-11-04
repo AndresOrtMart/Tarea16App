@@ -6,10 +6,9 @@ export default function Index()
 
 	return (
 		<View style={styles.container}>
-			<Text>Equipo [nombre de su app]</Text>
-			<Text>Integrante 1</Text>
-			<Text>Integrante 2</Text>
-			<Text>Integrante 3</Text>
+			<Text style={styles.titulo}>CrepaMania</Text>
+			<Text style={styles.nombre}>Santiago Gutierrez Morales</Text>
+			<Text style={styles.nombre}>Andres Ortega Martinez</Text>
 		</View>
 	)
 }
@@ -19,7 +18,20 @@ const styles=StyleSheet.create({
 		flex: 1,
 		justifyContent: "center",
 		alignItems: "center",
-	}
+	},
+
+	titulo: {
+		fontWeight: "bold",
+		fontSize: 40, 
+		marginBottom: 20,
+ 	 },
+  
+	nombre: {
+		fontWeight: "bold",
+		fontSize: 24, 
+		marginVertical: 5,
+  	}
+
 });
 
 

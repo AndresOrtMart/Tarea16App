@@ -1,6 +1,7 @@
 import { Text, View, StyleSheet, 
 		TextInput, Pressable,
-		Button, Platform
+		Button, Platform,
+		Image
 } from "react-native";
 import { useFonts } from "expo-font";
 import IconRocket from './iconrocket';
@@ -71,90 +72,116 @@ export default function Index() {
 
   return (
     <View style={styles.container}>
-		{/* IconRocket es un componente definido en app/iconrocket.tsx, el cual es un SVGElement, osea una imagen vectorial*/}
-		<IconRocket width="150" height="150"></IconRocket>
-		<Text style={styles.title}>Appify</Text>
-		<Text style={styles.subtitle}>¡Te damos la bienvenida!</Text>		
-		<View style={styles.inputfieldlabel}>
-			<Text >Usuario</Text>
-			<TextInput style={styles.input} onChangeText={setUserValue}></TextInput>
-		</View>
-		<View style={styles.inputfieldlabel}>
-			<Text >Contraseña</Text>
-			<TextInput style={styles.input} onChangeText={setPassValue} secureTextEntry></TextInput>
-		</View>
-		{/* Dentro del JSX/TSX podemos poner codigo condicional para mostrar componentes según sea necesario */}
-		{failedLogin? (<Text style={styles.error}>Error al hacer login</Text>):undefined}
-		{/* Los iconos de los botones están definidos en app/iconrobot.tsx */}
-		<Pressable style={styles.botonconlogo} onPress={onButtonLogin} >
-			<IconRobot width='32' height='32'></IconRobot>
-			<Text>Log in!</Text>
-		</Pressable>
-		<Text style={{fontWeight:'bold'}} >¿No tienes una cuenta?</Text>
-		<Pressable style={styles.botonconlogo} onPress={onButtonRegister} >
-			<IconRobot width='32' height='32'></IconRobot>
-			<Text>Regístrate</Text>
-		</Pressable>
+      {/* Reemplazamos el IconRocket por la imagen PNG local */}
+      <Image
+        source={require('../assets/images/LogoCrepaMania.png')}
+        style={styles.logo}
+        resizeMode="contain"
+      />
 
+      <Text style={styles.title}>CrepaMania</Text>
+      <Text style={styles.subtitle}>¡Te damos la bienvenida!</Text>
+
+      <View style={styles.inputfieldlabel}>
+        <Text>Usuario</Text>
+        <TextInput style={styles.input} onChangeText={setUserValue} />
+      </View>
+
+      <View style={styles.inputfieldlabel}>
+        <Text>Contraseña</Text>
+        <TextInput
+          style={styles.input}
+          onChangeText={setPassValue}
+          secureTextEntry
+        />
+      </View>
+
+      {failedLogin ? (
+        <Text style={styles.error}>Credenciales Incorrectas</Text>
+      ) : undefined}
+
+      <Pressable style={styles.botonconlogo} onPress={onButtonLogin}>
+        <IconRobot width="32" height="32" />
+        <Text>Log in!</Text>
+      </Pressable>
+
+      <Text style={{ fontWeight: 'bold' }}>¿No tienes una cuenta?</Text>
+
+      <Pressable style={styles.botonconlogo} onPress={onButtonRegister}>
+        <IconRobot width="32" height="32" />
+        <Text>Regístrate</Text>
+      </Pressable>
+
+      <View style={styles.footer}>
+        <Link href="/credits" asChild>
+          <Text style={styles.negritas}>PANTALLA CREDITOS</Text>
+        </Link>
+      </View>
     </View>
-	
   );
 }
-/*
-		<Link href="./pruebafoto" asChild>
-			<Button title="Prueba de imagen"></Button>
-		</Link>
-*/
 
-const styles=StyleSheet.create(
-	{
-		container:{
-			flex: 1,
-			justifyContent: "center",
-			alignItems: "center",
-		},
-		title:{
-			fontFamily:'poppins',
-			fontSize:44
-		},
-		subtitle:{
-			fontFamily:'poppins',
-			fontSize:18,
-			marginVertical: 10,
-		},
-		inputfieldlabel:
-		{
-			flexDirection:'row',
-			alignItems: 'center',
-			justifyContent: 'flex-end',
-			width:'60%'
-		},
-		input: {
-			height: 40,
-			width:150,
-			margin: 12,
-			borderWidth: 1,
-			padding: 10,
-		  },
-		botonconlogo:
-		{
-			backgroundColor:'#F9D689',
-			flexDirection:'row',
-			alignItems: 'center',
-			padding:5,
-			borderRadius:5,
-			borderColor:'#000',
-			borderWidth:2,
-			width:150,
-			marginVertical:10,
-			justifyContent:'flex-start',
-			gap:10
-		},
-		error:{
-			padding:5,
-			color:"#F22"
-		}
-		//#973131 #E0A75E #F9D689 #F5E7B2
-		
-	}
-)
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  logo: {
+    width: 150,
+    height: 150,
+    marginBottom: 10,
+  },
+  title: {
+    fontFamily: "poppins",
+    fontSize: 44,
+  },
+  subtitle: {
+    fontFamily: "poppins",
+    fontSize: 18,
+    marginVertical: 10,
+  },
+  inputfieldlabel: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    width: "60%",
+  },
+  input: {
+    height: 40,
+    width: 150,
+    margin: 12,
+    borderWidth: 1,
+    padding: 10,
+  },
+  botonconlogo: {
+    backgroundColor: "#F9D689",
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 5,
+    borderRadius: 5,
+    borderColor: "#000",
+    borderWidth: 2,
+    width: 150,
+    marginVertical: 10,
+    justifyContent: "flex-start",
+    gap: 10,
+  },
+  error: {
+    fontWeight: "bold",
+    padding: 10,
+    fontSize: 24,
+    color: "#F22",
+  },
+  footer: {
+    position: "absolute",
+    bottom: 5,
+    backgroundColor: "#afa",
+    padding: 10,
+  },
+  negritas: {
+    fontWeight: "bold",
+    fontSize: 24,
+    marginVertical: 5,
+  },
+});
